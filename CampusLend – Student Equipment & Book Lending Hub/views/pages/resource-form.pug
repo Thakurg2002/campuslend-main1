@@ -1,0 +1,22 @@
+extends ../layouts/base
+
+block content
+  h1 List a Study Item
+  form.stack(action="/resources/new", method="POST", style="margin-top:1rem;")
+    label Item Title
+    input(type="text", name="title", required, placeholder="e.g. Casio fx-991EX Calculator")
+    label Category
+    select(name="category")
+      option(value="Textbook") Textbook
+      option(value="Calculator") Calculator
+      option(value="Charger") Charger
+      option(value="Lab Kit") Lab Kit
+      option(value="Other") Other
+    label Condition
+    select(name="item_condition")
+      option(value="New") New
+      option(value="Good") Good
+      option(value="Fair") Fair
+    label Description
+    textarea(name="description", rows="3", placeholder="Pickup details or notes...")
+    button.btn(type="submit") Publish Item

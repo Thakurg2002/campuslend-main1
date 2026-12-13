@@ -1,0 +1,13 @@
+nav
+  .nav-inner
+    a.brand(href="/") CampusLend
+    div
+      a(href="/resources") Browse Items
+      if user
+        a(href="/resources/new") + List Item
+        a(href="/loans") My Loans
+        form(action="/auth/logout", method="POST", style="display:inline; margin-left:1rem;")
+          button.btn.btn-secondary(type="submit") Logout (#{user.name})
+      else
+        a(href="/auth/login") Login
+        a(href="/auth/register") Register

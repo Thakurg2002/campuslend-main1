@@ -1,0 +1,12 @@
+extends ../layouts/base
+
+block content
+  h1 Create Student Account
+  form.stack(action="/auth/register", method="POST", style="margin-top:1rem;")
+    label Full Name
+    input(type="text", name="name", required)
+    label University Email
+    input(type="email", name="email", required)
+    label Password
+    input(type="password", name="password", required, minlength="6")
+    button.btn(type="submit") Register

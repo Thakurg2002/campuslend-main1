@@ -1,0 +1,23 @@
+extends ../layouts/base
+
+block content
+  .card
+    h1= resource.title
+    p(style="color:#64748b;") Category: #{resource.category} | Condition: #{resource.item_condition} | Listed by: #{resource.owner_name}
+    p(style="margin:1rem 0;")= resource.description
+    p
+      strong Status: 
+      span(class=`badge badge-${resource.status}`)= resource.status
+
+    if user && user.id === resource.owner_id
+      form(action=`/resources/${resource.id}/delete`, method="POST", style="margin-top:1rem;")
+        button.btn.btn-danger(type="submit") Delete Listing
+    else if user && resource.status === 'available'
+      form.stack(action=`/loans/request/${resource.id}`, method="POST", style="margin-top:1rem;")
+        label Borrow Note (optional)
+        input(type="text", name="note", placeholder="When can you pick it up?")
+        button.btn(type="submit") Request to Borrow
+    else if !user
+      p(style="margin-top:1rem;")
+        a(href="/auth/login") Log in
+        |  to request this item.

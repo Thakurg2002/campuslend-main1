@@ -1,0 +1,61 @@
+extends ../layouts/base
+
+block content
+  h1 My Loans &amp; Requests
+
+  h2(style="margin-top:1.5rem;") Incoming Requests (For My Items)
+  if incomingRequests.length === 0
+    p No incoming requests yet.
+  else
+    table
+      thead
+        tr
+          th Item
+          th Borrower
+          th Note
+          th Status
+          th Action
+      tbody
+        each reqItem in incomingRequests
+          tr
+            td= reqItem.title
+            td= reqItem.borrower_name
+            td= reqItem.note || '-'
+            td= reqItem.status
+            td
+              if reqItem.status === 'pending'
+                form(action=`/loans/${reqItem.id}/status`, method="POST", style="display:inline;")
+                  input(type="hidden", name="status", value="approved")
+                  button.btn.btn-success(type="submit") Approve
+                form(action=`/loans/${reqItem.id}/status`, method="POST", style="display:inline; margin-left:0.4rem;")
+                  input(type="hidden", name="status", value="declined")
+                  button.btn.btn-danger(type="submit") Decline
+              else if reqItem.status === 'approved'
+                form(action=`/loans/${reqItem.id}/status`, method="POST", style="display:inline;")
+                  input(type="hidden", name="status", value="returned")
+                  button.btn.btn-secondary(type="submit") Mark Returned
+
+  h2(style="margin-top:2rem;") My Borrow Requests
+  if myRequests.length === 0
+    p You haven't requested any items yet.
+  else
+    table
+      thead
+        tr
+          th Item
+          th Owner
+          th Status
+          th Action
+      tbody
+        each reqItem in myRequests
+          tr
+            td= reqItem.title
+            td= reqItem.owner_name
+            td= reqItem.status
+            td
+              if reqItem.status === 'approved'
+                form(action=`/loans/${reqItem.id}/status`, method="POST", style="display:inline;")
+                  input(type="hidden", name="status", value="returned")
+                  button.btn.btn-secondary(type="submit") Return Item
+              else
+                | -

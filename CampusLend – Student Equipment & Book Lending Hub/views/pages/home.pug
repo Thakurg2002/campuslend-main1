@@ -1,0 +1,21 @@
+extends ../layouts/base
+
+block content
+  .hero
+    h1 Borrow &amp; Share Study Equipment on Campus
+    p Textbooks, calculators, chargers, and lab kits shared by students for students.
+    a.btn(href="/resources", style="margin-top:1rem;") Browse Available Items
+
+  h2 Recently Listed Items
+  if resources.length === 0
+    p No items listed yet.
+  else
+    .grid
+      each item in resources
+        .card
+          h3= item.title
+          p(style="color:#64748b; font-size:0.9rem;") #{item.category} • #{item.item_condition}
+          p(style="margin:0.5rem 0;")= item.description
+          span(class=`badge badge-${item.status}`)= item.status
+          div(style="margin-top:0.75rem;")
+            a.btn(href=`/resources/${item.id}`) View Details

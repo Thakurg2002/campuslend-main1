@@ -1,0 +1,10 @@
+extends ../layouts/base
+
+block content
+  h1 Login
+  form.stack(action="/auth/login", method="POST", style="margin-top:1rem;")
+    label Email
+    input(type="email", name="email", required, placeholder="alice@roehampton.ac.uk")
+    label Password
+    input(type="password", name="password", required, placeholder="password123")
+    button.btn(type="submit") Login

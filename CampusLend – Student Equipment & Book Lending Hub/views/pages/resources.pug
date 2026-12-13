@@ -1,0 +1,23 @@
+extends ../layouts/base
+
+block content
+  h1 Browse Resources
+  form(action="/resources", method="GET", style="display:flex; gap:0.5rem; margin:1rem 0;")
+    input(type="text", name="q", value=q, placeholder="Search books, calculators...")
+    select(name="category")
+      each cat in ['All', 'Textbook', 'Calculator', 'Charger', 'Lab Kit', 'Other']
+        option(value=cat, selected=(category === cat))= cat
+    button.btn(type="submit") Filter
+
+  if resources.length === 0
+    p No matching items found.
+  else
+    .grid
+      each item in resources
+        .card
+          h3= item.title
+          p(style="color:#64748b; font-size:0.9rem;") #{item.category} • Owner: #{item.owner_name}
+          p(style="margin:0.5rem 0;")= item.description
+          span(class=`badge badge-${item.status}`)= item.status
+          div(style="margin-top:0.75rem;")
+            a.btn(href=`/resources/${item.id}`) View Details

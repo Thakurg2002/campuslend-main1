@@ -1,0 +1,7 @@
+extends ../layouts/base
+
+block content
+  .card
+    h1= title || 'Error'
+    p= message || 'Something went wrong.'
+    a.btn(href="/", style="margin-top:1rem;") Go Home
